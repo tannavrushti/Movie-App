@@ -1,10 +1,10 @@
-import { createContext, useState } from "react";
-import type { ReactNode } from "react";
+import { createContext, useState,useEffect } from "react";
 
 type Movie= {
   imdbID:string
-  title:string
-  poster:string
+  Title:string
+  Year:string
+  Poster:string
 }
 type FavouriteContext={
   favourites:Movie[]
@@ -12,23 +12,39 @@ type FavouriteContext={
   removeFavourite:(id:string)=>void;
   
 }
-type Props={
-  children:ReactNode
-}
+
 
 export const FavouriteContext = createContext<FavouriteContext|null>(null);
 
 export const FavouriteProvider = ({ children }:Props) => {
 
-  const [favourites, setFavourites] = useState<Movie[]>([]);
+  const [favourites, setFavourites] = useState<Movie[]>(()=> {
+   const data=localStorage.getItem("favourites");
+   return data?JSON.parse(data):[];
+  })
 
-  const addFavourite = (movie:Movie) => {
-    setFavourites((prev) => [...prev, movie]);
+ useEffect(()=>{
+    localStorage.setItem("favourites",JSON.stringify(favourites));
+ },[favourites])
+  
+ const addFavourite = (movie:Movie) => {
+    setFavourites((prev) => {
+
+   const alreadyExist = prev.some((item) => item.imdbID === movie.imdbID)
+
+if(alreadyExist) {
+   return prev;
+}
+
+return [...prev,movie];
+   })
   };
 
-  const removeFavourite = (id:string) => {
+const removeFavourite = (id:string) => {
     setFavourites((prev) => prev.filter((movie) => movie.imdbID !== id));
-  };
+ };
+ 
+
 
   return (
     <FavouriteContext.Provider value={{ favourites, addFavourite,removeFavourite }}>
