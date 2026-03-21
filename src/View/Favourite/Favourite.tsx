@@ -15,10 +15,7 @@ function Favourite() {
        return <h2>No Favourites yet</h2>
   }
 
-
-  return (
- 
-    
+ return (
    <div className=" flex flex-wrap gap-4 card-container">
       {favourites.map((movie) => (
         <div className="bg-gray-300 dark:bg-gray-900 rounded-lg shawdow-md mt-3 p-3 w-[300px]" key={movie.imdbID}>

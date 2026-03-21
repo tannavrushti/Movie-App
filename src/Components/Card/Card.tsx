@@ -24,7 +24,8 @@ function Card({imdbID,Title,Year,Poster}:Props) {
         
         <div className="bg-gray-300 dark:bg-gray-900 rounded-lg shadow-md p-3 w-80">
             <img src={Poster}  alt ={Title} className="rounded-md h-80 w-full object-cover" />
-            <h2 className="font semi-bold mt-2 dark:text-white">{Title}</h2>
+            <h2 className="font semi-bold mt-2 dark:text-white
+            ">{Title}</h2>
             <p className="text-gray-500">{Year}</p>
             <div className="flex gap-8 mt-2 text-sm">
             <button onClick={()=> addFavourite({imdbID,Title,Year,Poster})} className="cursor-pointer text-red-600">⁠❤️</button>

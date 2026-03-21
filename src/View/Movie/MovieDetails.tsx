@@ -1,15 +1,25 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 
+type Movie={
+  Title:string 
+  Year:string 
+  Genre:string
+  Director:string
+  Actors:string 
+  Poster:string
+  Plot:string
+}
+
 
 function MovieDetails() {
   const { id } = useParams();
-  const [movie, setMovie] = useState<any>(null);
+  const [movie, setMovie] = useState<Movie|null>(null)
 
   useEffect(() => {
     const fetchDetails = async () => {
-    const res = await fetch(`http://www.omdbapi.com/?apikey=196fbf90&i=${id}`)
-       const data = await res.json();
+    const response = await fetch(`http://www.omdbapi.com/?apikey=196fbf90&i=${id}`)
+       const data = await response.json();
        setMovie(data);
     }
    fetchDetails();   
